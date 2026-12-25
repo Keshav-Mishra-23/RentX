@@ -1,0 +1,73 @@
+HELP.md
+target/
+.mvn/wrapper/maven-wrapper.jar
+!**/src/main/**/target/
+!**/src/test/**/target/
+
+### STS ###
+.apt_generated
+.classpath
+.factorypath
+.project
+.settings
+.springBeans
+.sts4-cache
+
+### IntelliJ IDEA ###
+.idea
+*.iws
+*.iml
+*.ipr
+
+### NetBeans ###
+/nbproject/private/
+/nbbuild/
+/dist/
+/nbdist/
+/.nb-gradle/
+
+# Local credentials and environment configuration
+.env
+.env.*
+!.env.example
+*.log
+*.cnf
+*.pem
+*.key
+*.p12
+*.pfx
+*.jks
+*credentials*.xml
+*credential*.xml
+*credentials*.json
+*credential*.json
+*credentials*.yml
+*credential*.yml
+*credentials*.yaml
+*credential*.yaml
+*api-key*
+*api_key*
+*apikey*
+*secret*.properties
+*.secret
+*.secrets
+/secrets/
+/.secrets/
+/src/main/resources/application-local.properties
+/src/main/resources/application-*.local.properties
+/src/main/resources/application-secrets.properties
+/src/main/resources/application-*.secrets.properties
+*.local.properties
+build/
+!**/src/main/**/build/
+!**/src/test/**/build/
+
+### VS Code ###
+.vscode/
+.history/
+*.swp
+*.swo
+
+### Operating system ###
+.DS_Store
+Thumbs.db

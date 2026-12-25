@@ -1,0 +1,14 @@
+.git
+.env
+.env.*
+target
+**/target
+secrets
+**/*credentials*
+**/*.pem
+**/*.key
+**/*.p12
+**/*.pfx
+**/*.jks
+**/*.secret
+**/*.secrets

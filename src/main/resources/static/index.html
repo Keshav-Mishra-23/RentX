@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="en">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<meta name="theme-color" content="#101716">
+	<title>RentX — Find your next drive</title>
+	<meta name="referrer" content="no-referrer">
+	<script>
+		(() => {
+			const url = new URL(window.location.href);
+			for (const key of new Set(url.searchParams.keys())) {
+				if (/^(utm_|gclid$|fbclid$|msclkid$)/i.test(key)) {
+					url.searchParams.delete(key);
+				}
+			}
+			if (url.href !== window.location.href) {
+				history.replaceState(history.state, "", url.href);
+			}
+		})();
+	</script>
+	<link rel="preconnect" href="https://fonts.googleapis.com">
+	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+	<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+	<link rel="stylesheet" href="/css/app.css">
+	<link rel="stylesheet" href="/css/booking-estimate.css">
+	<script src="/js/app.js" defer></script>
+</head>
+<body>
+	<header class="topbar">
+		<a class="brand" href="/" aria-label="RentX home"><span class="brand-mark">R</span>rent<span class="brand-x">X</span></a>
+		<nav aria-label="Main navigation">
+			<button class="nav-link active" data-view="browse">Explore cars</button>
+			<button class="nav-link signed-in-only" data-view="bookings" hidden>My bookings</button>
+			<button class="nav-link admin-only" data-view="admin" hidden>Fleet dashboard</button>
+		</nav>
+		<div class="account-area">
+			<span id="account-label" class="account-label">Your next drive starts here</span>
+			<button id="auth-button" class="button button-outline">Sign in</button>
+			<button id="logout-button" class="button button-outline" hidden>Sign out</button>
+		</div>
+	</header>
+
+	<main>
+		<section id="browse-view" class="view active-view">
+			<section class="hero">
+				<div class="hero-copy">
+					<p class="eyebrow"><span class="eyebrow-dot"></span> THE ROAD IS YOURS</p>
+					<h1>Find the drive<br>that <span>moves you.</span></h1>
+					<p class="hero-description">Thoughtfully selected cars, clear daily rates, and a smoother way to get there.</p>
+					<a class="button button-primary hero-cta" href="#fleet">Explore the fleet <span aria-hidden="true">↗</span></a>
+					<div class="hero-proof"><span class="proof-stars">★★★★★</span><span>Made for the way you travel</span></div>
+				</div>
+				<div class="hero-art" role="img" aria-label="Premium car ready for a road trip">
+					<div class="hero-orbit orbit-one"></div><div class="hero-orbit orbit-two"></div>
+					<img src="https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?auto=format&fit=crop&w=1400&q=90" alt="Dark luxury car on the road">
+					<div class="hero-caption"><span class="caption-icon">✦</span><span><b>Your kind of getaway</b><small>Pick a car. Make a memory.</small></span></div>
+					<div class="hero-index">01 <span>/</span> 04</div>
+				</div>
+				<div class="hero-bottom-line"><span>DRIVE YOUR WAY</span><span>RENTX • EST. FOR THE JOURNEY</span></div>
+			</section>
+
+			<section id="fleet" class="content-section fleet-section">
+				<div class="section-heading">
+					<div><p class="eyebrow">THE RENTX FLEET</p><h2>A better ride is waiting.</h2><p class="muted">Pick your dates and we’ll show you what’s ready to go.</p></div>
+					<span id="fleet-count" class="fleet-count"></span>
+				</div>
+				<form id="search-form" class="search-panel">
+					<label class="field"><span>Search</span><input name="q" placeholder="Brand, model or keyword"></label>
+					<label class="field"><span>Pickup</span><input name="pickup" type="date"></label>
+					<label class="field"><span>Return</span><input name="returning" type="date"></label>
+					<label class="field"><span>Brand</span><select name="brand"><option value="">All brands</option></select></label>
+					<label class="field"><span>Category</span><select name="category"><option value="">All categories</option></select></label>
+					<label class="field"><span>Fuel</span><select name="fuelType"><option value="">All fuel types</option></select></label>
+					<div class="field price-field"><span>Daily price range</span><div class="price-range"><input name="minPrice" type="number" min="0" step="1" aria-label="Minimum daily price" placeholder="Min"><input name="maxPrice" type="number" min="0" step="1" aria-label="Maximum daily price" placeholder="Max"></div></div>
+					<button class="button button-primary search-button" type="submit">Find a car <span aria-hidden="true">→</span></button>
+				</form>
+				<div id="cars-grid" class="cars-grid" aria-live="polite"></div>
+				<div id="cars-empty" class="empty-state" hidden><span class="empty-icon">⌕</span><h3>No cars found</h3><p>Try different dates or remove a filter.</p><button id="reset-search" class="text-button">Clear all filters</button></div>
+			</section>
+
+			<section class="trust-strip content-section">
+				<div><b>01</b><span><strong>Clear daily rates</strong><small>Know the rental price upfront</small></span></div>
+				<div><b>02</b><span><strong>Real fleet availability</strong><small>Bookings are checked by date</small></span></div>
+				<div><b>03</b><span><strong>Easy booking management</strong><small>Review your plans any time</small></span></div>
+			</section>
+		</section>
+
+		<section id="auth-view" class="view auth-view">
+			<div class="auth-card">
+				<a class="brand auth-brand" href="/"><span class="brand-mark">R</span>rent<span class="brand-x">X</span></a>
+				<p class="eyebrow">WELCOME TO RENTX</p><h1>Your next trip<br>is closer.</h1>
+				<p class="muted">Sign in to manage bookings, or create an account to get started.</p>
+				<div class="auth-switch"><button type="button" class="auth-tab active" data-auth="login">Sign in</button><button type="button" class="auth-tab" data-auth="register">Create account</button></div>
+				<form id="login-form" class="auth-form">
+					<label class="field"><span>Email</span><input type="email" name="email" autocomplete="email" required></label>
+					<label class="field"><span>Password</span><input type="password" name="password" autocomplete="current-password" required></label>
+					<button class="button button-primary full-button" type="submit">Sign in <span>→</span></button>
+				</form>
+				<form id="register-form" class="auth-form" hidden>
+					<label class="field"><span>Full name</span><input name="fullName" maxlength="120" autocomplete="name" required></label>
+					<label class="field"><span>Email</span><input type="email" name="email" maxlength="190" autocomplete="email" required></label>
+					<label class="field"><span>Phone (optional)</span><input name="phone" maxlength="40" autocomplete="tel"></label>
+					<label class="field"><span>Password (at least 8 characters)</span><input type="password" name="password" minlength="8" maxlength="72" autocomplete="new-password" required></label>
+					<button class="button button-primary full-button" type="submit">Create account <span>→</span></button>
+				</form>
+				<button class="text-button back-button" data-view="browse">← Back to explore</button>
+			</div>
+		</section>
+
+		<section id="bookings-view" class="view content-section page-section">
+			<div class="section-heading"><div><p class="eyebrow">YOUR RENTX ACCOUNT</p><h2>My bookings</h2><p class="muted">Your upcoming drives and past reservations.</p></div></div>
+			<div id="bookings-list" class="booking-list"></div>
+		</section>
+
+		<section id="admin-view" class="view content-section page-section">
+			<div class="section-heading"><div><p class="eyebrow">RENTX OPERATIONS</p><h2>Fleet dashboard</h2><p class="muted">Manage cars, customers, reservations and maintenance.</p></div><span class="admin-badge">ADMIN</span></div>
+			<div id="dashboard-cards" class="dashboard-grid"></div>
+			<div class="admin-grid">
+				<section class="admin-panel"><div class="panel-heading"><div><p class="eyebrow">INVENTORY</p><h3>Add a car</h3></div></div>
+					<form id="car-form" class="admin-form">
+						<label class="field"><span>Brand</span><input name="brand" required maxlength="60"></label><label class="field"><span>Model</span><input name="model" required maxlength="80"></label>
+						<label class="field"><span>Year</span><input name="year" type="number" min="1980" max="2100" required></label><label class="field"><span>Category</span><input name="category" required placeholder="SUV, Sedan..."></label>
+						<label class="field"><span>Fuel</span><input name="fuelType" required placeholder="Petrol, Hybrid..."></label><label class="field"><span>Transmission</span><input name="transmission" required placeholder="Automatic"></label>
+						<label class="field"><span>Seats</span><input name="seats" type="number" min="1" max="20" required></label><label class="field"><span>Daily rate</span><input name="dailyRate" type="number" min="0.01" step="0.01" required></label>
+						<label class="field"><span>Vehicle condition</span><select name="condition" required><option value="EXCELLENT">Excellent</option><option value="GOOD" selected>Good</option><option value="FAIR">Fair</option><option value="NEEDS_REPAIR">Needs repair</option></select></label>
+						<label class="field"><span>License plate</span><input name="licensePlate" required maxlength="24"></label><label class="field"><span>Photo URL (optional)</span><input name="imageUrl" type="url"></label>
+						<label class="field field-wide"><span>Description</span><textarea name="description" maxlength="1200"></textarea></label>
+						<button class="button button-primary" type="submit">Add car to fleet <span>+</span></button>
+					</form>
+					<div id="admin-cars" class="admin-list"></div>
+				</section>
+				<section class="admin-panel"><div class="panel-heading"><div><p class="eyebrow">SERVICE & CARE</p><h3>Maintenance records</h3></div></div>
+					<form id="maintenance-form" class="admin-form">
+						<label class="field field-wide"><span>Vehicle</span><select name="carId" required></select></label>
+						<label class="field"><span>Service</span><input name="serviceType" required maxlength="120" placeholder="Oil change"></label><label class="field"><span>Notes</span><input name="notes" maxlength="1000"></label>
+						<label class="field"><span>Start date</span><input name="startDate" type="date" required></label><label class="field"><span>End date (exclusive)</span><input name="endDate" type="date" required></label>
+						<button class="button button-primary" type="submit">Record maintenance <span>+</span></button>
+					</form>
+					<div id="maintenance-list" class="admin-list"></div>
+				</section>
+				<section class="admin-panel admin-panel-wide"><div class="panel-heading"><div><p class="eyebrow">RESERVATIONS</p><h3>Manage bookings</h3></div></div><div id="admin-bookings" class="table-wrap"></div></section>
+				<section class="admin-panel admin-panel-wide"><div class="panel-heading"><div><p class="eyebrow">CUSTOMERS</p><h3>Customer accounts</h3></div></div><div id="customers-list" class="table-wrap"></div></section>
+			</div>
+		</section>
+	</main>
+	<dialog id="booking-estimate" class="booking-estimate" aria-labelledby="estimate-title">
+		<form id="booking-estimate-form" method="dialog">
+			<div class="estimate-heading">
+				<p class="eyebrow">YOUR RENTAL ESTIMATE</p>
+				<h2 id="estimate-title">Review your trip</h2>
+				<p class="muted">Confirm your car and dates before creating a reservation.</p>
+			</div>
+			<label class="field"><span>Car</span><select name="carId" required></select></label>
+			<div class="estimate-dates">
+				<label class="field"><span>Pickup</span><input name="pickup" type="date" required></label>
+				<label class="field"><span>Return</span><input name="returning" type="date" required></label>
+			</div>
+			<div id="estimate-price" class="estimate-price" aria-live="polite">
+				<p class="muted">Choose a car and valid dates to see your estimate.</p>
+			</div>
+			<p class="estimate-disclaimer">Estimate only. Final price and availability are confirmed by RentX when you book. Test payment only; no real money is charged.</p>
+			<div class="estimate-actions">
+				<button class="button button-outline" type="button" data-estimate-close>Back</button>
+				<button id="confirm-reservation" class="button button-primary" type="submit" disabled>Confirm reservation <span aria-hidden="true">→</span></button>
+			</div>
+		</form>
+	</dialog>
+	<footer class="footer"><a class="brand" href="/"><span class="brand-mark">R</span>rent<span class="brand-x">X</span></a><span>Drive well. Go further.</span><a href="/api/health" target="_blank" rel="noreferrer">System status <span aria-hidden="true">↗</span></a></footer>
+	<div id="toast" class="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
